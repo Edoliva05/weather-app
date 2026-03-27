@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon" type="image/png" href="/img/icon.png">
+</head>
+<body>
+
+    <div id="main-container">
+
+        <div id="title-container">
+            <h1>Will it Rain Tomorrow?</h1>
+        </div>
+
+        <div id="form-container">
+            <form action="/weather" method="post">
+                <h2 id="insert-location">Insert your Location</h2>
+
+                <label for="inputLat">Latitude</label>
+                <input id="inputLat" type="text" step="any" name="lat" autocomplete="on">
+
+                <label for="inputLon">Longitude</label>
+                <input id="inputLon" type="text" step="any" name="lon" autocomplete="on">
+
+                <button id="submit-button" type="submit">Submit</button>
+            </form>
+        </div>
+
+        <% if(locals.weather && locals.description){ %>
+            <div id="weather-information">
+                <h2>Tomorrow the weather will be </h2> 
+                <p><%= weather%></p>
+                <p><%= description%></p>
+            </div>
+        <%}%>
+
+        <% if(locals.error){ %>
+            <div id="tag-error" class="tag-error">
+                <%= error %>
+            </div>
+        <%}%>
+
+    </div>
+    
+</body>
+</html>
